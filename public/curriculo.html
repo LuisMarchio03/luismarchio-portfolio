@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<title>Luís Gabriel Marchió Batista — Currículo</title>
+<style>
+
+  :root{
+    --preto:#0b0909; --osso:#e9e2d4; --vinho:#7a1626; --vinho-claro:#b0233c;
+    --osso-70:rgba(233,226,212,.72); --osso-45:rgba(233,226,212,.45);
+    --linha:rgba(233,226,212,.22);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{size:A4;margin:0}
+  html,body{background:var(--preto)}
+  body{font-family:'Archivo',sans-serif;color:var(--osso);font-size:10pt;line-height:1.5}
+  a{color:inherit;text-decoration:none}
+  .page{width:210mm;height:296.6mm;padding:10mm 14mm 10mm;position:relative;overflow:hidden;background:var(--preto);page-break-after:always}
+  .page:last-child{page-break-after:auto}
+
+  /* ---------- topo ---------- */
+  .topbar{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5pt solid var(--osso);padding-bottom:3.2mm}
+  .logo{font-family:'Anton',sans-serif;font-size:15pt;letter-spacing:.04em;line-height:1}
+  .logo em{font-style:normal;color:var(--vinho-claro)}
+  .topbar .meta{font-family:'Space Mono',monospace;font-size:7.5pt;letter-spacing:.28em;color:var(--osso-70);text-transform:uppercase;text-align:right}
+  .topbar .meta b{color:var(--osso);font-weight:700}
+
+  .hero{display:flex;gap:8mm;margin-top:5mm}
+  .hero-txt{flex:1;min-width:0}
+  .eyebrow{font-family:'Space Mono',monospace;font-size:8pt;letter-spacing:.34em;text-transform:uppercase;color:var(--osso-70);display:flex;align-items:center;gap:3.5mm}
+  .eyebrow::before{content:'';width:9mm;height:1.6pt;background:var(--vinho-claro)}
+  h1{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;line-height:.94;margin-top:3.5mm}
+  h1 .l1{display:block;font-size:40pt;letter-spacing:.005em}
+  h1 .l2{display:block;font-size:40pt;color:transparent;-webkit-text-stroke:1.4pt var(--osso)}
+  h1 .l3{display:block;font-size:25pt;color:var(--vinho-claro);letter-spacing:.02em;margin-top:1.2mm}
+  .headline{margin-top:3.6mm;font-size:10pt;line-height:1.5;color:var(--osso-70);max-width:118mm}
+  .headline b{color:var(--osso);font-weight:700}
+  .foto-wrap{width:35mm;flex:none;position:relative;margin-top:1mm}
+  .foto{filter:grayscale(1) contrast(1.05);width:35mm;height:43.8mm;object-fit:cover;display:block;border:1.5pt solid var(--osso);box-shadow:3.2mm 3.2mm 0 var(--vinho)}
+  .adesivo{position:absolute;right:-3mm;top:4mm;background:var(--vinho-claro);color:#fff;font-family:'Space Mono',monospace;font-weight:700;font-size:7pt;letter-spacing:.18em;text-transform:uppercase;padding:1.4mm 2.6mm;transform:rotate(2.5deg)}
+  .adesivo2{position:absolute;left:-4mm;bottom:11mm;background:var(--osso);color:var(--preto);font-family:'Space Mono',monospace;font-weight:700;font-size:7pt;letter-spacing:.18em;text-transform:uppercase;padding:1.4mm 2.6mm;transform:rotate(-2deg)}
+  .foto-legenda{font-family:'Space Mono',monospace;font-size:6pt;letter-spacing:.18em;color:var(--osso-45);text-transform:uppercase;margin-top:5.5mm;text-align:right;white-space:nowrap}
+
+  .contato{margin-top:4.5mm;border-top:1pt solid var(--linha);border-bottom:1pt solid var(--linha);padding:2.4mm 0;font-family:'Space Mono',monospace;font-size:7.3pt;line-height:1.85;color:var(--osso-70)}
+  .contato b{color:var(--vinho-claro);font-weight:700}
+  .contato .sep{color:var(--vinho-claro);padding:0 1.6mm}
+
+  /* ---------- seções ---------- */
+  section{margin-top:3.5mm}
+  .sec-head{display:flex;align-items:baseline;gap:4mm;border-bottom:1.5pt solid var(--osso);padding-bottom:1.3mm;margin-bottom:2.1mm}
+  .sec-num{font-family:'Space Mono',monospace;font-weight:700;font-size:9pt;color:var(--vinho-claro)}
+  .sec-title{font-family:'Anton',sans-serif;font-size:15.5pt;letter-spacing:.05em;text-transform:uppercase;line-height:1}
+  .sec-note{margin-left:auto;font-family:'Space Mono',monospace;font-size:7pt;letter-spacing:.26em;text-transform:uppercase;color:var(--osso-45)}
+
+  .perfil{font-size:10pt;line-height:1.55;color:var(--osso-70)}
+  .perfil b{color:var(--osso)}
+
+  .job{padding:2.5mm 0;border-bottom:1pt solid var(--linha)}
+  .job:first-of-type{padding-top:0}
+  .job:last-of-type{border-bottom:none;padding-bottom:0}
+  .job-head{display:flex;align-items:baseline;gap:4mm}
+  .job-cargo{font-family:'Anton',sans-serif;font-size:12.5pt;letter-spacing:.03em;text-transform:uppercase;line-height:1.1}
+  .job-empresa{color:var(--vinho-claro)}
+  .job-periodo{margin-left:auto;font-family:'Space Mono',monospace;font-size:8pt;letter-spacing:.14em;color:var(--osso-70);white-space:nowrap}
+  .job-periodo b{color:var(--osso)}
+  ul{list-style:none;margin-top:1.6mm}
+  li{position:relative;padding-left:5mm;color:var(--osso-70);font-size:9.6pt;line-height:1.46;margin-top:.6mm}
+  li::before{content:'▸';position:absolute;left:0;color:var(--vinho-claro);font-size:8.5pt}
+  li b{color:var(--osso);font-weight:600}
+
+  .proj{display:flex;gap:5mm;padding:1.6mm 0;border-bottom:1pt solid var(--linha)}
+  .proj:last-of-type{border-bottom:none;padding-bottom:0}
+  .proj:first-of-type{padding-top:0}
+  .proj-num{font-family:'Anton',sans-serif;font-size:17pt;line-height:1;color:transparent;-webkit-text-stroke:1pt var(--vinho-claro);width:11mm;flex:none}
+  .proj h3{font-family:'Anton',sans-serif;font-weight:400;font-size:12.5pt;letter-spacing:.03em;text-transform:uppercase}
+  .proj h3 .tag{font-family:'Space Mono',monospace;font-size:7pt;letter-spacing:.2em;color:var(--osso-45);text-transform:uppercase;margin-left:3mm;vertical-align:2pt}
+  .proj p{color:var(--osso-70);font-size:9.6pt;line-height:1.46;margin-top:1mm}
+  .proj p b{color:var(--osso);font-weight:600}
+
+  .formacao-head{display:flex;align-items:baseline;gap:4mm}
+  .stack-row{display:flex;gap:5mm;padding:1.15mm 0;border-bottom:1pt solid var(--linha);align-items:baseline}
+  .stack-row:last-of-type{border-bottom:none}
+  .stack-label{font-family:'Space Mono',monospace;font-weight:700;font-size:7.5pt;letter-spacing:.22em;text-transform:uppercase;color:var(--vinho-claro);width:38mm;flex:none}
+  .stack-items{font-size:9.6pt;color:var(--osso-70);line-height:1.45}
+  .stack-items b{color:var(--osso);font-weight:600}
+
+  .servicos{display:flex;flex-wrap:wrap;gap:2.2mm}
+  .chip{border:1.2pt solid var(--osso);padding:1.3mm 2.5mm;font-family:'Space Mono',monospace;font-size:7.4pt;letter-spacing:.1em;white-space:nowrap;text-transform:uppercase}
+  .chip.destaque{background:var(--vinho);border-color:var(--vinho);color:#fff}
+
+  .principios{display:flex;gap:5mm}
+  .principio{flex:1;border-top:2.2pt solid var(--vinho-claro);padding-top:2.4mm}
+  .principio .p-num{font-family:'Space Mono',monospace;font-weight:700;font-size:8pt;color:var(--vinho-claro)}
+  .principio h4{font-family:'Anton',sans-serif;font-weight:400;font-size:11pt;letter-spacing:.04em;text-transform:uppercase;margin:1.1mm 0 1.2mm;line-height:1.15}
+  .principio p{font-size:9.1pt;color:var(--osso-70);line-height:1.48}
+
+  .fecho{margin-top:3.4mm;background:var(--vinho);padding:3.4mm 5.5mm;display:flex;align-items:center;gap:7mm}
+  .fecho .f-titulo{font-family:'Anton',sans-serif;font-size:20pt;line-height:.98;text-transform:uppercase;color:#fff;flex:none}
+  .fecho .f-txt{font-family:'Space Mono',monospace;font-size:8.5pt;line-height:1.7;color:rgba(255,255,255,.88)}
+  .fecho .f-txt b{color:#fff}
+
+  .rodape{position:absolute;left:14mm;right:14mm;bottom:6.5mm;display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:6.8pt;letter-spacing:.26em;text-transform:uppercase;color:var(--osso-45);border-top:1pt solid var(--linha);padding-top:2.6mm}
+
+  @media screen{body{padding:24px 0 48px}.page{margin:0 auto 24px;box-shadow:0 18px 60px rgba(0,0,0,.6)}}
+  .print-bar{position:fixed;top:16px;right:16px;z-index:10;display:flex;gap:10px}
+  .print-bar button,.print-bar a{font-family:'Space Mono',monospace;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;background:#b0233c;color:#fff;border:2px solid #e9e2d4;padding:12px 18px;cursor:pointer;text-decoration:none}
+  .print-bar a{background:#141111;color:#e9e2d4}
+  @media print{.print-bar{display:none}body{padding:0}.page{margin:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="print-bar"><a href="/">← Portfólio</a><button type="button" onclick="window.print()">Salvar em PDF</button></div>
+
+<!-- ================= PÁGINA 1 ================= -->
+<div class="page">
+  <div class="topbar">
+    <div class="logo">LG<em>MB</em></div>
+    <div class="meta"><b>Currículo</b> · 2026<br>Mineiros — GO · Brasil</div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-txt">
+      <div class="eyebrow">Desenvolvedor Full Stack Pleno</div>
+      <h1>
+        <span class="l1">Luís</span>
+        <span class="l2">Gabriel</span>
+        <span class="l3">Marchió Batista</span>
+      </h1>
+      <p class="headline"><b>Backend, arquitetura e cloud</b> para sistemas que não podem cair: gestão hospitalar, ERP, CRM e plataformas de educação. <b>Golang · Node.js · React.</b></p>
+    </div>
+    <div class="foto-wrap">
+      <img class="foto" src="/luis-hero.webp" alt="Luís Gabriel Marchió Batista">
+      <div class="adesivo">Full Stack Pleno</div>
+      <div class="adesivo2">Backend &amp; Cloud</div>
+    </div>
+  </div>
+
+  <div class="contato">
+    <b>Telefone/WhatsApp</b> <a href="tel:+5564999918525">+55 (64) 9 9991-8525</a><span class="sep">/</span><b>E-mail</b> <a href="mailto:luisgabrielmarchio75@gmail.com">luisgabrielmarchio75@gmail.com</a><span class="sep">/</span><b>GitHub</b> <a href="https://github.com/LuisMarchio03">github.com/LuisMarchio03</a><span class="sep">/</span><b>Blog</b> <a href="https://8-bit-chronicles-blog.vercel.app">8-bit-chronicles-blog.vercel.app</a><br>
+    <b>LinkedIn</b> <a href="https://www.linkedin.com/in/luís-gabriel-marchió-batista-4a8b58287">linkedin.com/in/luís-gabriel-marchió-batista-4a8b58287</a><span class="sep">/</span><b>Instagram</b> @luis_marchio
+  </div>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><span class="sec-title">Perfil</span><span class="sec-note">Backend · Arquitetura · Cloud</span></div>
+    <p class="perfil">Desenvolvedor full stack pleno, com o coração no backend. Desde 2021 trabalho com <b>sistemas em produção em domínios onde erro custa caro</b> — gestão hospitalar, ERP, CRM e educação. Primeiro o problema e o domínio, depois a tecnologia: arquitetura que dá para explicar num quadro branco, decisões registradas e código que outra pessoa consegue manter. Bacharel em Sistemas de Informação pela UNIFIMES, <b>especializando-me em arquitetura de software, cloud e cybersecurity</b>.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><span class="sec-title">Experiência</span><span class="sec-note">2021 — presente</span></div>
+
+    <div class="job">
+      <div class="job-head">
+        <div class="job-cargo">Desenvolvedor Full Stack Pleno <span class="job-empresa">— Promédico Gestão Hospitalar</span></div>
+        <div class="job-periodo"><b>2024</b> — presente</div>
+      </div>
+      <ul>
+        <li>Desenvolvimento e evolução de <b>sistemas de gestão hospitalar</b> — software onde disponibilidade e correção não são opcionais.</li>
+        <li>Funcionalidades full stack com foco em <b>backend, arquitetura e cloud</b>, traduzindo processo clínico/administrativo em software confiável.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <div class="job-cargo">Desenvolvedor Full Stack <span class="job-empresa">— Digital Software</span></div>
+        <div class="job-periodo"><b>2023</b> — 2024</div>
+      </div>
+      <ul>
+        <li>Evolução de módulos de <b>ERP web</b> usados na rotina de empresas, do backend à interface.</li>
+        <li>Construção de <b>ferramentas mobile</b> complementares ao sistema web, a partir da regra de negócio.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <div class="job-cargo">Desenvolvedor Backend · Golang <span class="job-empresa">— Delivery ALPV</span></div>
+        <div class="job-periodo"><b>2023</b></div>
+      </div>
+      <ul>
+        <li>Serviços backend em <b>Golang</b> para operação de delivery, com atenção a desempenho e simplicidade operacional.</li>
+        <li><b>APIs</b> que sustentam o fluxo do pedido — sistema em que latência e falha aparecem na hora, na frente do cliente.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <div class="job-cargo">Desenvolvedor de Software <span class="job-empresa">— B9 Sistemas</span></div>
+        <div class="job-periodo"><b>2021</b> — 2023</div>
+      </div>
+      <ul>
+        <li>Construção e manutenção de funcionalidades de <b>CRM</b> e de <b>plataformas de educação</b>.</li>
+        <li>Base prática em sistemas web em produção: banco de dados, regras de negócio e evolução do produto.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="rodape"><span>Luís Gabriel Marchió Batista</span><span>Página 01 / 02</span></div>
+</div>
+
+<!-- ================= PÁGINA 2 ================= -->
+<div class="page">
+  <div class="topbar">
+    <div class="logo">LG<em>MB</em></div>
+    <div class="meta"><b>Projetos · Formação · Stack</b><br>Mineiros — GO · Brasil</div>
+  </div>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><span class="sec-title">Projetos &amp; Pesquisa</span><span class="sec-note">Construo em público</span></div>
+
+    <div class="proj">
+      <div class="proj-num">A</div>
+      <div>
+        <h3>Aloy <span class="tag">Assistente pessoal · local e modular</span></h3>
+        <p>Assistente pessoal <b>local e modular</b> — arquitetura pensada para rodar perto do usuário, com módulos independentes e evolução incremental.</p>
+      </div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-num">B</div>
+      <div>
+        <h3>8-bit Chronicles <span class="tag">Blog técnico</span></h3>
+        <p>Blog onde escrevo sobre <b>engenharia de software</b> — o porquê antes do como. <b>8-bit-chronicles-blog.vercel.app</b></p>
+      </div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-num">C</div>
+      <div>
+        <h3>TCC + BrigidAI <span class="tag">Pesquisa · DICOM + ML</span></h3>
+        <p>TCC como <b>proposta de pesquisa</b>: microsserviços, escalabilidade e custo em arquitetura cloud-native aplicados a imagens DICOM. <b>BrigidAI</b>: plataforma de análise DICOM com machine learning, <b>em desenvolvimento</b>, ainda sem validação.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><span class="sec-title">Formação</span><span class="sec-note">UNIFIMES · Mineiros-GO</span></div>
+    <div class="formacao-head">
+      <div class="job-cargo">Bacharelado em Sistemas de Informação <span class="job-empresa">— UNIFIMES</span></div>
+      <div class="job-periodo"><b>2022</b> — 2025</div>
+    </div>
+    <ul>
+      <li><b>Monitoria</b> de Algoritmos e Lógica de Programação — apoio a alunos, do conceito ao código.</li>
+      <li><b>Aulas práticas de DevOps e CI/CD</b> na UNIFIMES, conectando teoria de sala com pipeline real.</li>
+      <li><b>Projeto de extensão</b> em redes e plataforma mobile integrada.</li>
+      <li>Em andamento: <b>especializando-me em arquitetura de software, cloud e cybersecurity</b> — direção de estudo e prática.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">05</span><span class="sec-title">Stack</span><span class="sec-note">Ferramentas de trabalho</span></div>
+    <div class="stack-row"><div class="stack-label">Linguagens</div><div class="stack-items"><b>Golang</b> · <b>TypeScript</b> · JavaScript · <b>C#</b></div></div>
+    <div class="stack-row"><div class="stack-label">Backend &amp; APIs</div><div class="stack-items"><b>Node.js</b> · <b>.NET</b> · <b>APIs REST</b> · <b>microsserviços</b> · arquitetura de software</div></div>
+    <div class="stack-row"><div class="stack-label">Frontend</div><div class="stack-items"><b>React</b> · <b>Next.js</b> · TypeScript · UI/UX</div></div>
+    <div class="stack-row"><div class="stack-label">Infra &amp; Cloud</div><div class="stack-items"><b>Docker</b> · <b>Kubernetes</b> · <b>CI/CD</b> · <b>DevOps</b> · cloud</div></div>
+    <div class="stack-row"><div class="stack-label">Dados &amp; Obs.</div><div class="stack-items"><b>PostgreSQL</b> · SQL · observabilidade · <b>Prometheus</b> · <b>Grafana</b></div></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">06</span><span class="sec-title">Como penso sistemas</span></div>
+    <div class="principios">
+      <div class="principio">
+        <div class="p-num">/01</div>
+        <h4>Domínio antes da stack</h4>
+        <p>Entender o problema e a regra de negócio antes de escolher a tecnologia.</p>
+      </div>
+      <div class="principio">
+        <div class="p-num">/02</div>
+        <h4>Arquitetura explicável</h4>
+        <p>Decisões registradas e desenho que cabe num quadro branco — sem caixa-preta.</p>
+      </div>
+      <div class="principio">
+        <div class="p-num">/03</div>
+        <h4>Código mantível</h4>
+        <p>Software que a equipe consegue evoluir depois de mim, sem medo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">07</span><span class="sec-title">Serviços</span><span class="sec-note">Aberto a projetos</span></div>
+    <div class="servicos">
+      <span class="chip destaque">Consultoria</span>
+      <span class="chip">Desenvolvimento de software</span>
+      <span class="chip">Sites</span>
+      <span class="chip">UI/UX</span>
+      <span class="chip">Aulas</span>
+      <span class="chip">Palestras</span>
+    </div>
+  </section>
+
+  <div class="fecho">
+    <div class="f-titulo">Vamos construir?</div>
+    <div class="f-txt">
+      <b>+55 (64) 9 9991-8525</b><br>
+      <b>luisgabrielmarchio75@gmail.com</b><br>
+      github.com/LuisMarchio03<br>
+      Mineiros-GO · Brasil
+    </div>
+  </div>
+
+  <div class="rodape"><span>Luís Gabriel Marchió Batista</span><span>Página 02 / 02</span></div>
+</div>
+
+<script>if(new URLSearchParams(location.search).get('print')==='1'){window.addEventListener('load',()=>setTimeout(()=>window.print(),600))}</script>
+</body>
+</html>

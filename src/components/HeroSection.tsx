@@ -59,8 +59,7 @@ export const HeroSection = ({
           </button>
           <a
             className="btn"
-            href="/curriculo.pdf"
-            download="Curriculo-Luis-Gabriel-Marchio-Batista.pdf"
+            href="/curriculo.html?print=1" target="_blank" rel="noreferrer"
           >
             <Download size={17} aria-hidden /> Currículo
           </a>
