@@ -1,53 +1,104 @@
-import { Button } from "./ui/button"
-import { Card } from "./ui/card"
-
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faExternalLinkAlt } from "@fortawesome/free-solid-svg-icons"
+import { useLayoutEffect, useRef } from "react"
 import { projects } from "../data/projects"
+import { gsap, prefersReducedMotion } from "../lib/anim"
+import { SectionHead } from "./shared"
 
+/*
+  Projetos em sticky stacking (conceito C) na pele do A:
+  cada card gruda no topo e o seguinte cobre o anterior, que encolhe
+  e escurece com scrub. Imagem com parallax interno, P&B → cor no hover.
+  BrigidAI vive na seção Pesquisa (TCC), não aqui.
+*/
 export const ProjectsSection = () => {
-  return (
-    <section className="mb-20 md:mb-32" id="projetos">
-      <div className="text-center mb-12 md:mb-16">
-        <p className="text-indigo-400 font-medium mb-2">MEU TRABALHO</p>
-        <h2 className="text-3xl md:text-4xl font-bold">Projetos em Destaque</h2>
-      </div>
+  const ref = useRef<HTMLElement>(null)
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-        {projects.map((project, idx) => (
-          <Card key={idx} className="bg-[#0a0a1a]/60 backdrop-blur-lg border-indigo-900/30 overflow-hidden group hover:border-indigo-600/50 transition-all duration-300 shadow-xl flex flex-col">
-            <a
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block h-44 overflow-hidden bg-[#151530]"
-            >
-              <img
-                src={project.image}
-                alt={project.title}
-                className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110"
-              />
-            </a>
-            <div className="p-6 flex flex-col flex-1">
-              <h3 className="text-xl font-semibold mb-3 text-white group-hover:text-indigo-400 transition-colors">{project.title}</h3>
-              <p className="text-gray-400 mb-4 line-clamp-3 text-sm flex-1">{project.desc}</p>
-              <div className="flex gap-2 flex-wrap mb-5">
-                {project.tech.slice(0, 5).map((tech, i) => (
-                  <span key={i} className="px-3 py-1 bg-indigo-900/40 border border-indigo-800/50 rounded-full text-xs font-medium text-indigo-300">{tech}</span>
-                ))}
+  useLayoutEffect(() => {
+    if (prefersReducedMotion()) return
+    const ctx = gsap.context(() => {
+      const cards = gsap.utils.toArray<HTMLElement>(".stack-card")
+      cards.forEach((card, i) => {
+        const img = card.querySelector("img")
+        if (img) {
+          gsap.fromTo(
+            img,
+            { yPercent: -7 },
+            {
+              yPercent: 7,
+              ease: "none",
+              scrollTrigger: { trigger: card, start: "top bottom", end: "bottom top", scrub: true },
+            },
+          )
+        }
+        const next = cards[i + 1]
+        if (next) {
+          gsap.to(card, {
+            scale: 0.93,
+            filter: "brightness(0.55)",
+            ease: "none",
+            scrollTrigger: { trigger: next, start: "top bottom", end: "top top+=110", scrub: true },
+          })
+        }
+      })
+    }, ref)
+    return () => ctx.revert()
+  }, [])
+
+  return (
+    <section className="section" id="projetos" aria-labelledby="projetos-titulo" ref={ref}>
+      <SectionHead
+        no="03"
+        id="projetos-titulo"
+        title={
+          <>
+            Projetos <span className="out">em destaque</span>
+          </>
+        }
+      />
+      <div className="stack">
+        {projects.map((project, i) => (
+          <article
+            key={project.title}
+            className={`stack-card skew-el${i % 2 === 1 ? " wine-card" : ""}`}
+            style={{ top: `${92 + i * 18}px` }}
+          >
+            <div className="imgwrap">
+              <span className="idx">Nº{i + 1}</span>
+              <img src={project.image} alt={project.imageAlt} loading="lazy" />
+            </div>
+            <div className="body">
+              <div>
+                <p className="tagline">
+                  — projeto 0{i + 1} / {project.tagline}
+                </p>
+                <h3>
+                  {project.title}
+                  <em>.</em>
+                </h3>
               </div>
-              <div className="flex justify-between items-center mt-auto">
-                <a href={project.link} target="_blank" rel="noopener noreferrer">
-                  <Button className="!rounded-button whitespace-nowrap bg-transparent hover:bg-indigo-900/50 border border-indigo-700/50 text-indigo-400 px-4 py-2 text-sm">
-                    Ver Detalhes
-                  </Button>
-                </a>
-                <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-indigo-400 hover:text-indigo-300 transition-colors">
-                  <FontAwesomeIcon icon={faExternalLinkAlt} />
+              <div>
+                <p>{project.desc}</p>
+                <ul className="highlights">
+                  {project.highlights.map((h) => (
+                    <li key={h}>{h}</li>
+                  ))}
+                </ul>
+                <div className="tags">
+                  {project.tech.map((tech) => (
+                    <span key={tech}>{tech}</span>
+                  ))}
+                </div>
+                <a
+                  className="go"
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span className="circ" aria-hidden>↗</span>
+                  {project.linkLabel}
                 </a>
               </div>
             </div>
-          </Card>
+          </article>
         ))}
       </div>
     </section>

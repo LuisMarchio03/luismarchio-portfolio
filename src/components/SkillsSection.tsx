@@ -1,78 +1,128 @@
-import type { RefObject } from "react"
-import { Card, CardContent } from "./ui/card"
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faAws, faDocker, faGolang, faJsSquare, faNode, faReact, faGithub, faLinux } from "@fortawesome/free-brands-svg-icons"
-import { faCode, faRobot } from "@fortawesome/free-solid-svg-icons"
+import { useLayoutEffect, useRef } from "react"
+import { gsap, prefersReducedMotion } from "../lib/anim"
+import { SectionHead } from "./shared"
 
+/* Sem radar nem percentual inventado: categorias reais + frentes qualitativas. */
+const CATEGORIES = [
+  { title: "Backend", skills: ["Node.js", "Golang", "C#", "TypeScript", "APIs e microsserviços"] },
+  { title: "Frontend", skills: ["React", "Next.js", "TypeScript", "Tailwind CSS"] },
+  { title: "Cloud & DevOps", skills: ["AWS", "Docker", "Kubernetes", "CI/CD", "Linux"] },
+  { title: "Ferramentas", skills: ["Git", "GitHub", "Electron", "Python"] },
+]
 
-export const SkillsSection = ({
-    chartRef
-}: {
-    chartRef: RefObject<HTMLDivElement | null>
-}) => {
-    return (
-        <section className="mb-20 md:mb-32" id="habilidades">
-        <div className="text-center mb-12 md:mb-16">
-          <p className="text-indigo-400 font-medium mb-2">O QUE EU FAÇO</p>
-          <h2 className="text-3xl md:text-4xl font-bold">Minhas Habilidades</h2>
-        </div>
+const FOCUS = [
+  { label: "Backend e APIs", level: "Foco principal", width: 0.92 },
+  { label: "Arquitetura de software e cloud", level: "Especialização em curso", width: 0.76 },
+  { label: "Frontend web", level: "Uso frequente", width: 0.7 },
+  { label: "DevSecOps e cybersecurity", level: "Em aprofundamento", width: 0.42 },
+]
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
-          <Card className="bg-[#0a0a1a]/60 backdrop-blur-lg border-indigo-900/30 overflow-hidden shadow-xl">
-            <CardContent className="p-0">
-              <div ref={chartRef} className="h-[320px] md:h-[450px] w-full"></div>
-            </CardContent>
-          </Card>
-          
-          <div className="space-y-8">
-            <div>
-              <h3 className="text-2xl font-semibold mb-6 inline-block relative">
-                Especialidades
-                <span className="absolute -bottom-2 left-0 w-1/4 h-1 bg-indigo-600"></span>
-              </h3>
-              
-              <div className="grid grid-cols-2 gap-4">
-                {[
-                  { name: 'React', icon: faReact },
-                  { name: 'TypeScript', icon: faJsSquare },
-                  { name: 'Node.js', icon: faNode },
-                  { name: 'Golang', icon: faGolang },
-                  { name: 'C#', icon: faCode },
-                  { name: 'AWS', icon: faAws },
-                  { name: 'Git', icon: faGithub },
-                  { name: 'Docker', icon: faDocker },
-                  { name: 'Linux', icon: faLinux },
-                  { name: 'Claude Code', icon: faRobot }
-                ].map((skill) => (
-                  <div key={skill.name} className="bg-gradient-to-br from-indigo-900/40 to-purple-900/40 p-5 rounded-xl border border-indigo-800/30 flex items-center gap-3 hover:border-indigo-600/50 transition-colors group">
-                    <FontAwesomeIcon icon={skill.icon} className="text-2xl text-indigo-400 group-hover:text-indigo-300" />
-                    <span className="font-medium">{skill.name}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-            
-            <div>
-              <h3 className="text-2xl font-semibold mb-6 inline-block relative">
-                Serviços
-                <span className="absolute -bottom-2 left-0 w-1/4 h-1 bg-indigo-600"></span>
-              </h3>
-              
-              <div className="space-y-4">
-                {[
-                  { title: 'Desenvolvimento Web', desc: 'Criação de sites e aplicações web responsivas e de alta performance' },
-                  { title: 'Arquitetura de Software', desc: 'Design e implementação de arquiteturas escaláveis e robustas' },
-                  { title: 'DevOps', desc: 'Configuração de pipelines CI/CD e infraestrutura como código' }
-                ].map((service, idx) => (
-                  <div key={idx} className="bg-gradient-to-br from-indigo-900/20 to-purple-900/20 p-5 rounded-xl border border-indigo-800/30 hover:border-indigo-600/50 transition-colors">
-                    <h4 className="text-xl font-medium mb-2 text-indigo-300">{service.title}</h4>
-                    <p className="text-gray-400">{service.desc}</p>
-                  </div>
-                ))}
-              </div>
+const IN_MOTION = [
+  {
+    title: "Especialização em curso",
+    desc: "Arquitetura de software, cloud e cybersecurity — aprofundando a frente que já é o meu foco.",
+  },
+  {
+    title: "Pesquisa: TCC + BrigidAI",
+    desc: "Microsserviços, escalabilidade e custo operacional aplicados a imagens médicas DICOM. Detalhes na seção Pesquisa.",
+  },
+  {
+    title: "Ensino na UNIFIMES",
+    desc: "Monitoria de algoritmos e aulas práticas de DevOps — aprender ensinando, sem sair da sala de aula.",
+  },
+]
+
+export const SkillsSection = () => {
+  const ref = useRef<HTMLElement>(null)
+
+  useLayoutEffect(() => {
+    if (prefersReducedMotion()) return
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray<HTMLElement>(".focus-bar .fill").forEach((fill, i) => {
+        gsap.fromTo(
+          fill,
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            duration: 1.15,
+            delay: i * 0.12,
+            ease: "power3.out",
+            scrollTrigger: { trigger: fill, start: "top 90%" },
+          },
+        )
+      })
+    }, ref)
+    return () => ctx.revert()
+  }, [])
+
+  return (
+    <section className="section" id="habilidades" aria-labelledby="habilidades-titulo" ref={ref}>
+      <SectionHead
+        no="05"
+        id="habilidades-titulo"
+        title={
+          <>
+            Arsenal <span className="out">técnico</span>
+          </>
+        }
+      />
+      <p className="sec-lead" data-reveal>
+        A stack que uso no dia a dia, organizada por frente — sem percentual
+        inventado. A barra mostra ênfase de atuação, não uma nota medida.
+      </p>
+
+      <div className="skill-rows">
+        {CATEGORIES.map((cat, i) => (
+          <div className="skill-row skew-el" key={cat.title} data-reveal>
+            <span className="n">{String(i + 1).padStart(2, "0")}</span>
+            <h3>{cat.title}</h3>
+            <div className="tags">
+              {cat.skills.map((skill) => (
+                <span key={skill}>{skill}</span>
+              ))}
             </div>
           </div>
+        ))}
+      </div>
+
+      <div className="focus-grid">
+        <div data-reveal>
+          <h3
+            style={{
+              fontFamily: "Anton, sans-serif",
+              fontWeight: 400,
+              textTransform: "uppercase",
+              fontSize: "clamp(24px,3vw,36px)",
+              marginBottom: 30,
+            }}
+          >
+            Frentes de atuação
+          </h3>
+          {FOCUS.map((f) => (
+            <div className="focus-bar" key={f.label}>
+              <div className="lbl">
+                <b>{f.label}</b>
+                <span>{f.level}</span>
+              </div>
+              <div className="track" role="img" aria-label={`${f.label}: ${f.level}`}>
+                <div className="fill" style={{ width: `${f.width * 100}%` }} />
+              </div>
+            </div>
+          ))}
         </div>
-      </section>
-    )
+
+        <div className="service-list" data-reveal>
+          {IN_MOTION.map((s, i) => (
+            <article key={s.title}>
+              <span className="n">→ 0{i + 1}</span>
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.desc}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
 }

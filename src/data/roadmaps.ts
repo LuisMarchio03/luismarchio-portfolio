@@ -23,7 +23,7 @@ export const roadmaps: Roadmap[] = [
   {
     id: "devsecops",
     title: "DevSecOps · 12 meses",
-    subtitle: "De dev sênior a DevSecOps — base sólida + certs + portfólio (início jun/2026)",
+    subtitle: "Rumo a DevSecOps — base sólida, certificações e portfólio (início jun/2026)",
     kind: "timeline",
     progress: 5,
     items: [
