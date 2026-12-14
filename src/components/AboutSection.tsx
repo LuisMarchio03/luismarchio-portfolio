@@ -97,8 +97,7 @@ export const AboutSection = () => {
           </dl>
           <a
             className="btn solid cv"
-            href="/curriculo.pdf"
-            download="Curriculo-Luis-Gabriel-Marchio-Batista.pdf"
+            href="/curriculo.html?print=1" target="_blank" rel="noreferrer"
           >
             <Download size={17} aria-hidden /> Baixar currículo
           </a>
