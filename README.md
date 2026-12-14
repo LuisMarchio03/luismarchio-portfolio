@@ -1,54 +1,67 @@
-# React + TypeScript + Vite
+# Portfólio — Luís Gabriel Marchió Batista
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portfólio pessoal de **Luís Gabriel Marchió Batista**, desenvolvedor full stack com
+foco em backend, arquitetura de software e cloud. Experiência com sistemas de
+gestão hospitalar, ERP, CRM e plataformas de educação.
 
-Currently, two official plugins are available:
+## Seções
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Sobre** — manifesto, trajetória resumida e ficha técnica
+- **Como eu penso sistemas** — diagrama animado do fluxo de uma requisição
+  (simulação visual) e princípios de arquitetura
+- **Projetos** — Aloy (assistente pessoal local e modular) e 8-bit Chronicles
+  (blog técnico), em sticky stacking cards
+- **Skills** — stack por categoria e frentes de atuação (sem percentual inventado)
+- **Trajetória** — Promédico Gestão Hospitalar, Digital Software, Delivery ALPV e B9 Sistemas
+- **Formação & ensino** — Bacharelado em Sistemas de Informação (UNIFIMES) e atuação acadêmica
+- **Roadmaps** — planos de estudo em andamento (DevSecOps, pós + docência, trilhas)
+- **Blog** — posts do [8-bit Chronicles](https://8-bit-chronicles-blog.vercel.app)
+- **Contato** — formulário que compõe um e-mail (`mailto:`), botão magnético e redes sociais
 
-## Expanding the ESLint configuration
+## Stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- [React 19](https://react.dev) + [TypeScript](https://www.typescriptlang.org)
+- [Vite 6](https://vite.dev) com `@vitejs/plugin-react`
+- [Tailwind CSS 4](https://tailwindcss.com) (preflight + tokens em `src/global.css`)
+- [GSAP](https://gsap.com) + ScrollTrigger para animação e
+  [Lenis](https://lenis.darkroom.engineering) para scroll suave
+  (tudo respeita `prefers-reduced-motion`)
+- [Lucide](https://lucide.dev) para ícones
+- Fontes locais (Anton, Archivo, Space Mono) em `src/assets/fonts/` —
+  sem depender de Google Fonts em runtime
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+## Design — Dark Alternative Editorial
+
+Identidade grunge/gótica/punk: preto, carvão, osso e vinho; tipografia Anton
+gigante sólida + outline, foto P&B colada com fita e adesivos, grão de filme,
+bordas duras e marquee inclinado. Animações: preloader com contador, reveal de
+nome por máscara, manifesto palavra a palavra com scrub, skew conforme a
+velocidade do scroll, diagrama de arquitetura com pulsos, projetos em sticky
+stacking com parallax interno, botão magnético e menu mobile em cortina vinho.
+
+## Rodando localmente
+
+```bash
+npm install
+npm run dev      # ambiente de desenvolvimento
+npm run build    # build de produção (tsc + vite)
+npm run lint     # ESLint
+npm run preview  # pré-visualização do build
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Estrutura
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
 ```
+src/
+  components/   seções da página + shared.tsx (SectionHead, Magnetic)
+  data/         projetos, posts do blog e roadmaps
+  lib/          anim.ts (GSAP/ScrollTrigger) e nav.ts
+  global.css    sistema visual Dark Alternative
+public/         imagens, currículo em PDF e favicon
+```
+
+## Contato
+
+- E-mail: luisgabrielmarchio75@gmail.com
+- GitHub: [@LuisMarchio03](https://github.com/LuisMarchio03)
+- LinkedIn: [Luís Gabriel Marchió Batista](https://www.linkedin.com/in/lu%C3%ADs-gabriel-marchi%C3%B3-batista-4a8b58287/)
