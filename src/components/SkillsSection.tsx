@@ -4,21 +4,7 @@ import { SectionHead } from "./shared"
 
 /* Sem radar nem percentual inventado: categorias reais + frentes qualitativas. */
 const CATEGORIES = [
-  { title: "Backend", skills: ["Node.js", "Golang", "C#", "TypeScript", "APIs e microsserviços"] },
-  {
-    title: "Desenvolvimento com IA",
-    skills: [
-      "Claude Code",
-      "Codex",
-      "Antigravity",
-      "Agentes de IA e orquestração",
-      "MCP — Model Context Protocol",
-      "RAG — retrieval-augmented generation",
-      "Skills e tools para agentes",
-      "Prompt engineering para engenharia",
-      "Revisão e validação de código gerado por IA",
-    ],
-  },
+  { title: "Backend", skills: ["C# / .NET", "Node.js", "Golang", "TypeScript", "APIs e microsserviços"] },
   { title: "Frontend", skills: ["React", "Next.js", "TypeScript", "Tailwind CSS"] },
   { title: "Cloud & DevOps", skills: ["AWS", "Docker", "Kubernetes", "CI/CD", "Linux"] },
   { title: "Ferramentas", skills: ["Git", "GitHub", "Electron", "Python"] },
@@ -27,7 +13,6 @@ const CATEGORIES = [
 const FOCUS = [
   { label: "Backend e APIs", level: "Foco principal", width: 0.92 },
   { label: "Arquitetura de software e cloud", level: "Especialização em curso", width: 0.76 },
-  { label: "Engenharia assistida por IA", level: "Prática diária, com revisão humana", width: 0.84 },
   { label: "Frontend web", level: "Uso frequente", width: 0.7 },
   { label: "DevSecOps e cybersecurity", level: "Em aprofundamento", width: 0.42 },
 ]
@@ -40,10 +25,6 @@ const IN_MOTION = [
   {
     title: "Pesquisa: TCC + BrigidAI",
     desc: "Microsserviços, escalabilidade e custo operacional aplicados a imagens médicas DICOM. Detalhes na seção Pesquisa.",
-  },
-  {
-    title: "IA no fluxo de engenharia",
-    desc: "Agentes, MCP, RAG e skills como parte do processo real de desenvolvimento — geração assistida, revisão humana e validação antes de qualquer entrega.",
   },
   {
     title: "Ensino na UNIFIMES",

@@ -14,6 +14,21 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    title: "network-services",
+    tagline: "Serviços de rede construídos do zero",
+    desc: "DHCP, DNS, NTP, FTP, TCP echo e pipeline de logs recriados do zero em Go e C — sem caixa-preta. Demo local reproduzível via Docker Compose, com MongoDB, RabbitMQ e Elasticsearch/Kibana no circuito. O projeto que eu mais valorizo: entender a rede por dentro.",
+    highlights: [
+      "DHCP, DNS e NTP implementados do zero em Go",
+      "Pipeline de logs: AMQP → Elasticsearch → Kibana",
+      "Stack inteiro sobe com um comando (Docker Compose)",
+    ],
+    image: "/network-services.svg",
+    imageAlt: "Diagrama dos serviços de rede do network-services",
+    tech: ["Go", "C", "Docker Compose", "MongoDB", "RabbitMQ", "Elasticsearch"],
+    link: "https://github.com/LuisMarchio03/network-services",
+    linkLabel: "Ver código no GitHub",
+  },
+  {
     title: "Aloy",
     tagline: "Assistente pessoal local e modular",
     desc: "Assistente virtual pessoal, local e modular, projetada para centralizar e automatizar tarefas do dia a dia. Esta versão implementa a interface desktop em Electron, com interação direta com o sistema operacional, integração com APIs e suporte a comandos de voz.",
@@ -22,8 +37,8 @@ export const projects: Project[] = [
       "Arquitetura modular com microsserviços",
       "Comandos de voz e integração com APIs",
     ],
-    image: "/aloy-cover.svg",
-    imageAlt: "Capa da Aloy: janela desktop com comandos de voz, selo de experimento",
+    image: "/Aloy.png",
+    imageAlt: "Interface do assistente pessoal Aloy",
     tech: ["Next.js", "TypeScript", "Node.js", "Python", "Golang", "Microsserviços", "DevOps"],
     link: "https://github.com/LuisMarchio03/aloy-desktop-electron-v0",
     linkLabel: "Ver código no GitHub",
@@ -37,8 +52,8 @@ export const projects: Project[] = [
       "Identidade visual em pixel art",
       "Artigos de tecnologia e games retrô",
     ],
-    image: "/blog-cover.svg",
-    imageAlt: "Capa do 8-bit Chronicles: tela inicial arcade, sem filtro",
+    image: "/blog.png",
+    imageAlt: "Página inicial do blog 8-bit Chronicles",
     tech: ["Next.js", "TypeScript", "Tailwind CSS"],
     link: "https://8-bit-chronicles-blog.vercel.app",
     linkLabel: "Visitar o blog",

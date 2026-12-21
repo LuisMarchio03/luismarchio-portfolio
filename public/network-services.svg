@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+<rect width="1200" height="800" fill="#141111"/>
+<g font-family="monospace" fill="#E9E2D4">
+<text x="60" y="90" font-size="44" font-weight="bold">network-services</text>
+<text x="60" y="130" font-size="22" fill="#A7A7AF">DHCP · DNS · NTP · FTP · logs — do zero, em Go e C</text>
+</g>
+<g stroke="#7A1626" stroke-width="3" fill="none">
+<path d="M300 300 H520 M680 300 H900 M600 360 V520 M300 560 H520 M680 560 H900"/>
+</g>
+<g font-family="monospace" font-size="26" text-anchor="middle">
+<g><rect x="140" y="250" width="320" height="100" fill="#1E1A1A" stroke="#E9E2D4"/><text x="300" y="310" fill="#E9E2D4">DHCP / DNS / NTP</text></g>
+<g><rect x="520" y="250" width="320" height="100" fill="#7A1626"/><text x="680" y="310" fill="#E9E2D4">Go + C</text></g>
+<g><rect x="900" y="250" width="240" height="100" fill="#1E1A1A" stroke="#E9E2D4"/><text x="1020" y="310" fill="#E9E2D4">MongoDB</text></g>
+<g><rect x="140" y="510" width="320" height="100" fill="#1E1A1A" stroke="#E9E2D4"/><text x="300" y="570" fill="#E9E2D4">logs → RabbitMQ</text></g>
+<g><rect x="520" y="510" width="320" height="100" fill="#1E1A1A" stroke="#E9E2D4"/><text x="680" y="570" fill="#E9E2D4">Elasticsearch</text></g>
+<g><rect x="900" y="510" width="240" height="100" fill="#1E1A1A" stroke="#E9E2D4"/><text x="1020" y="570" fill="#E9E2D4">Kibana</text></g>
+</g>
+<text x="60" y="730" font-family="monospace" font-size="20" fill="#A7A7AF">docker compose up — a rede inteira, reproduzível</text>
+</svg>

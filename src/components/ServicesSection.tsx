@@ -38,7 +38,7 @@ const SERVICES: Service[] = [
   },
   {
     title: "Desenvolvimento de software & APIs",
-    desc: "Sistemas e APIs sob medida, do desenho ao deploy: backend em Node.js, Golang, C# ou TypeScript, com fila, retry, idempotência e observabilidade desde o primeiro commit.",
+    desc: "Sistemas e APIs sob medida, do desenho ao deploy: backend em C#/.NET, Node.js, Golang ou TypeScript, com fila, retry, idempotência e observabilidade desde o primeiro commit.",
     audience: "Produtos que precisam de backend confiável, não só de tela bonita",
     deliverables: [
       "API documentada e testável",

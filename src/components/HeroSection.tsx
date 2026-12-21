@@ -11,7 +11,7 @@ const SOCIALS = [
 ]
 
 const MARQUEE =
-  "Backend ✕ Arquitetura ✕ Cloud ✕ Golang ✕ TypeScript ✕ Microsserviços ✕ Cybersecurity ✕ "
+  "Backend ✕ Arquitetura ✕ Cloud ✕ C#/.NET ✕ Golang ✕ TypeScript ✕ Microsserviços ✕ Cybersecurity ✕ "
 
 export const HeroSection = ({
   onNavigate,

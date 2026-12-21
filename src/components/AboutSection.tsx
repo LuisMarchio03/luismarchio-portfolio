@@ -74,7 +74,7 @@ export const AboutSection = () => {
             — e a curiosidade virou profissão. Hoje atuo como desenvolvedor
             full stack pleno construindo e mantendo sistemas de{" "}
             <b>gestão hospitalar</b>, depois de passar por ERP, CRM, plataformas
-            de educação e backend em Golang.
+            de educação e backend em C#/.NET, Golang e Node.js.
           </p>
           <p data-reveal>
             Meu foco é o que fica <b>por trás da tela</b>: arquitetura que
