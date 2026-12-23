@@ -24,7 +24,7 @@ const IN_MOTION = [
   },
   {
     title: "Pesquisa: TCC + BrigidAI",
-    desc: "Microsserviços, escalabilidade e custo operacional aplicados a imagens médicas DICOM. Detalhes na seção Pesquisa.",
+    desc: "Arquitetura e MLOps para classificação de imagens de RM no diagnóstico de Parkinson. Detalhes na seção Pesquisa.",
   },
   {
     title: "Monitoria na UNIFIMES",
