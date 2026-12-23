@@ -68,7 +68,7 @@ const SERVICES: Service[] = [
   },
   {
     title: "Aulas — DevOps & programação",
-    desc: "Aulas práticas, mão no teclado: DevOps, CI/CD, containers e fundamentos de programação. Experiência real de sala: monitoria de algoritmos e aulas práticas de DevOps na UNIFIMES.",
+    desc: "Aulas práticas, mão no teclado: DevOps, CI/CD, containers e fundamentos de programação. Experiência real de sala: monitoria de algoritmos na UNIFIMES.",
     audience: "Instituições de ensino, turmas e times que querem aprender fazendo",
     deliverables: [
       "Plano de aula com prática guiada",

@@ -80,8 +80,7 @@ export const AboutSection = () => {
             Meu foco é o que fica <b>por trás da tela</b>: arquitetura que
             escala sem virar custo, APIs previsíveis e operação que não acorda
             ninguém de madrugada. Em paralelo, me especializo em{" "}
-            <b>arquitetura de software, cloud e cybersecurity</b> — e ensino
-            DevOps na UNIFIMES.
+            <b>arquitetura de software, cloud e cybersecurity</b>.
           </p>
         </div>
 
