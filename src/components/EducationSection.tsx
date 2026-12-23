@@ -9,22 +9,16 @@ const EDUCATION = [
     featured: true,
   },
   {
-    period: "2022 — presente",
+    period: "2023",
     degree: "Monitoria de Algoritmos e Lógica de Programação",
     institution: "UNIFIMES — Centro Universitário de Mineiros",
-    desc: "Auxílio a alunos no desenvolvimento de habilidades de programação.",
+    desc: "Monitoria remunerada de Lógica (176h, 2023/2): auxílio a alunos no desenvolvimento de habilidades de programação.",
   },
   {
     period: "2024 — 2025",
     degree: "Projeto de Extensão — Redes de Computadores",
     institution: "UNIFIMES — Centro Universitário de Mineiros",
     desc: "Participação em projeto de pesquisa e extensão na área de redes de computadores.",
-  },
-  {
-    period: "2025 — presente",
-    degree: "Projeto de Extensão — Plataforma Mobile Integrada",
-    institution: "UNIFIMES — Centro Universitário de Mineiros",
-    desc: "Desenvolvimento de plataforma para integração de pesquisa e extensão.",
   },
 ]
 
@@ -35,13 +29,13 @@ export const EducationSection = () => (
       id="educacao-titulo"
       title={
         <>
-          Formação <span className="wine">&amp;</span> <span className="out">ensino</span>
+          Formação <span className="wine">&amp;</span> <span className="out">monitoria</span>
         </>
       }
     />
     <p className="sec-lead" data-reveal>
-      Formação em Sistemas de Informação e atuação contínua na UNIFIMES —
-      aprendendo, monitorando e ensinando.
+      Formação em Sistemas de Informação pela UNIFIMES, com monitoria
+      de Lógica durante a graduação.
     </p>
     <div className="edu-grid">
       {EDUCATION.map((edu) => (
