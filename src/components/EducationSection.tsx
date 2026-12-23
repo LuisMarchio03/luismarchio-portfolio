@@ -15,12 +15,6 @@ const EDUCATION = [
     desc: "Auxílio a alunos no desenvolvimento de habilidades de programação.",
   },
   {
-    period: "2025 — presente",
-    degree: "Aulas Práticas de DevOps",
-    institution: "UNIFIMES — Centro Universitário de Mineiros",
-    desc: "Ministrando aulas práticas de DevOps e CI/CD.",
-  },
-  {
     period: "2024 — 2025",
     degree: "Projeto de Extensão — Redes de Computadores",
     institution: "UNIFIMES — Centro Universitário de Mineiros",

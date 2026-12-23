@@ -27,8 +27,8 @@ const IN_MOTION = [
     desc: "Microsserviços, escalabilidade e custo operacional aplicados a imagens médicas DICOM. Detalhes na seção Pesquisa.",
   },
   {
-    title: "Ensino na UNIFIMES",
-    desc: "Monitoria de algoritmos e aulas práticas de DevOps — aprender ensinando, sem sair da sala de aula.",
+    title: "Monitoria na UNIFIMES",
+    desc: "Monitoria de algoritmos e lógica de programação — aprender ensinando, sem sair da sala de aula.",
   },
 ]
 
